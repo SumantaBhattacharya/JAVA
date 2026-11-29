@@ -1,0 +1,1 @@
+- *An `abstract` `class` is a `class` that cannot be `instantiated` directly.*
