@@ -1,0 +1,116 @@
+Chapter-wise Questions on Object Oriented Programming with Java  
+ 
+ 
+STRING HANDLING 
+ 
+Review Questions 
+ 
+1. Which package does define String and StringBuffer classes? 
+
+Both String and StringBuffer are in the java.lang package
+
+2. Write about 4 methods in the String class.      
+
+substring()
+Returns a part of the string
+
+length()
+Returns the length of the string.
+
+split()
+Splits a string into an array
+
+join()
+join joins a splitted string into a single string
+
+3. Which method can be used to obtain the length of the String? 
+
+length()
+Returns the length of the string.
+
+4. How do you concatenate Strings? 
+
+There are two ways in java to concatenate Strings
+i. using the + operator
+ii. using .concat() method
+
+5. Which method can be used to compare two strings for equality?  
+
+.equals()
+
+6. Which method can be used to perform a comparison between strings that ignores case differences? 
+
+equalsIgnoreCase()
+
+7. Differentiate between ‘= =’ operator and equals( ) method in the context of string object. 
+
+‘= =’                                  equals( )
+Compares memory referrences            equals() compare the values
+
+e.g,
+int a = 67;                                int a = 67;
+int b = 69;                                int b = 69;
+
+if (a == b){                               if (a.equals(b)){
+    System.out.println(true)                   System.out.println(true)
+}else{                                     }else{
+    System.out.println(false)                  System.out.println(false)
+}                                           }
+
+false                                       true
+
+8. What is the use of valueOf ( ) method?
+
+valueOf() method converts a value of other data type such as int, double, boolean into String
+
+9. What are the uses of toLowerCase ( ) and toUpperCase ( ) methods?  
+
+toLowerCase()
+Converts characters to lowercase.
+
+String s = "JAVA";
+
+String lowercase = s.toLowerCase()
+
+System.out.println(lowercase);
+
+toUpperCase()
+Converts characters to uppercase.
+
+String s = "JAVA";
+
+String uppercase = s.toUpperCase()
+
+System.out.println(uppercase);
+
+10. Which method can be used to find out the total allocated capacity of a StringBuffer?
+
+The capacity() method is used to find the total allocated capacity of a StringBuffer
+
+11. Which method can be used to set the length of the buffer within a StringBuffer object?  
+
+setLength() method can be used to set the length of the buffer within a StringBuffer object
+
+12. What is the difference between String and StringBuffer?   
+
+String	                                                   StringBuffer
+String is Immutable	                                       StringBuffer is Mutable
+Every change to the string creates a new object            Every change changes the actual object
+String is slow                                             StringBuffer is fast
++ operator does work on String objects                     ‘+’ operator does not work on StringBuffer objects
+
+13. Does the ‘+’ operator work on StringBuffer objects? 
+
+‘+’ operator does not work on StringBuffer objects
+
+14. How is the processing of command-line arguments in Java different from that in C? 
+
+public static void main(String[] args)
+In Java, command-line arguments are passed as an array of String objects (String[] args)
+containing only the arguments after the class name
+
+int main(int argc, char *argv[])
+command-line arguments are passed via (int argc, char *argv[]) 
+where
+argc gives the total count.
+argv[0] holds the program name/path
