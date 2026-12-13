@@ -1,0 +1,263 @@
+Chapter-wise Assignments on Object Oriented Programming with Java  
+ 
+CLASSES AND OBJECTS 
+ 
+Review Questions 
+ 
+1. Differentiate between a class and an object? 
+
+1. Difference between Class and Object
+Class	                                                Object
+Class is a blueprint for creating objects               Object is a instance of a class
+Class is Logical entity — does not occupy memory        Object is Physical entity — does occupy memory 
+Class is created using class keyword in java            Object is created using new keyword in java
+Class is declared once                                  Multiple objects can be created out of a class
+Example                                                 Example
+class Student{}                                         Student s1 = new Student();
+
+2. How are objects created in Java? What is the use of the new operator in Java? 
+
+Student s1 = new Student();
+
+Objects are created using the new operator.
+
+Use of new operator are
+new operator allocates memory for the object on the heap
+new operator Invokes the constructor.
+new operator returns the reference to the object.
+
+3. What happens when an object is assigned to another object reference of the same class? 
+
+Student s1 = new Student();
+
+Student s2 = s1;
+
+No new object is created.
+Both referrences point to the same object
+
+4. Distinguish  between  instance  variables  and  local  variables  with  special  reference  to  their  scope 
+and the memory locations where they are stored. 
+
+Instance variable	                                       Local variables
+Instance variables are declared inside class	           Local variables are declared inside method
+Instance variables are stored in heap memory               Local variables are stored in stack memory
+Instance variables have default value                      Local variables dont have default value
+Instance Variables exists as long as the object exists.    Local Variable exists only during the execution of the method
+Instance Variables are created when the object is created. Local Variable are created when the method is called.
+
+5. “In Java, objects are passed to a method by value” – Do you agree with this? Justify your answer.
+
+Yes, objects are passed to a method by value
+when an object is passed to a method, a copy of the object's reference is passed
+
+6. When do we declare a member of class static? State the three restrictions that are to be followed 
+by a static method. 
+
+we declare a member of class static when the data member belongs to the class and when data member needs to be shared among all objects of that class
+
+Restrictions on a static method:
+A static method cannot directly access non-static (instance) members of the class because instance variables belongs to individual objects.
+A static method cannot use the this or super keyword
+static method Cannot Be Overridden at Runtime because Java resolves static methods at compile time
+
+7. How many times is a static variable created and when? 
+
+A static variable is created only once per class when the class is initialized.
+
+8. What's the difference between an instance of a class and an object in that class? 
+
+they refer to same concept, an individual runtime entity created from a class.
+
+Student s1 = new Student();
+
+9. What's the difference between a local variable and a member variable?    
+
+Member variable	                                                             Local variables
+Member variables are declared inside class	                                 Local variables are declared inside method
+Member variables have default value                                          Local variables dont have default value
+Member Variable have access modifiers such as public, private and protected. Local Variable Cannot have access modifiers such as public, private or protected
+                                                           
+10. What's the difference between a static field and a non-static field? 
+
+Static variables                                                      Instance variables 
+Belong to the class                                                   Belong to the object 
+Have only one copy                                                    Have multiple copies 
+Can be accessed by the class name                                     Can be accessed by the object reference 
+Do not require an object to be created                                Require an object to be created 
+Static Variables: Initialized only once when the class is created.    Instance Variables: Initialized each time a new object is created. 
+static variables are shared among all instances (objects) of a class. Instance variables are unique to each instance of a class. 
+
+11. What  are  the  functions  of  a  constructor?  What  are  its  special  properties?  How  do  we  invoke  a 
+constructor? 
+
+functions  of  a  constructor
+constructor Initialize objects.
+constructor Assign initial values to objects
+constructor Allocate memory for objects
+
+Properties:
+constructor name must be same as class name.
+constructor do Not have return type.
+Automatically invoked when the class is created.
+
+12. What are constructors? Explain its utility with a simple program. 
+
+A constructor is a special member of a class that is used to initialize objects.
+
+class Student {
+    String name;
+    int age;
+
+    Student(String name, int age) {      
+        this.name = name;
+        this.age = age;
+    }
+}
+
+13. Can we use a constructor to reinitialize an object?  
+
+we cannot use a constructor to reinitialize an object
+A constructor is invoked only once to initialize objects when the object is created
+
+14. “Programmer can call a constructor from another constructor” – Explain with an example.  
+
+Yes, Java allows a constructor to invoke from another constructor of the same class using the this() keyword.
+
+class Student {
+    String name;
+    int age;
+
+    Student(String name, int age) {      
+        this.name = name;
+        this.age = age;
+    }
+
+    Student() {      
+       this("", 1);
+    }
+}
+
+15. What is method overloading? How is a call to an overloaded method resolved? 
+
+Method Overloading: Method overloading is also known as Compile time Polymorphism. 
+Method overloading occurs when methods in the same class have same name, but different parameters.
+
+Method overloading is resolved at compile time
+
+16. What does constructor-overloading mean? Explain with an example.
+
+constructor-overloading means multiple constructors exist within a class with different parameters.
+
+class Student {
+
+    String name;
+    int age;
+
+    Student() {}
+
+    Student(int age) {}
+
+    Student(String name, int age) {}
+}
+
+17. “In  Java  the  variables  are  initialized  before  any  method  is  called  even  constructor”  –  Explain 
+with an example. 
+
+In Java, instance variables are initialized before any constructor is invoked.
+
+class Student {
+    String name = "Sumanta Bhattacharya";
+    int age = 22;
+
+    Student(String name, int age) {      
+        System.out.println(name + " " + age);
+    }
+}
+
+18. “Java does not support destructors” – Discuss. 
+
+Yes, Java does not support destructors
+
+A destructors is a special member that is automatically invoked when an object is destroyed
+
+memory is managed automatically by the Garbage Collector
+
+19. What is the use of ‘this’ keyword?   
+
+The this keyword used to refer to the current object of a class.
+
+20. If a class is declared without any access modifiers, where may the class be accessed?  
+
+If a class is declared without an access modifier, it has default access
+
+it can only be accessed by other classes within the same package
+
+21. What are inner class and anonymous class? State one application of anonymous classes. 
+
+Inner class: A non static class defined inside another class.
+
+An anonymous class is an inner class without a name.
+
+application of anonymous classes. 
+anonymous class used to implement event listners in GUI.
+
+22. What is the difference between inner class and nested class? Give example of both.    
+
+Inner Class                                                                     Nested class
+Inner Class is Non-static                                                       Nested class is static
+1. Inner Class is declared without the static keyword                           Nested Class is declared with the static keyword   
+2. Example                                                                      Example
+class Outer {                                                                   class Outer {     
+
+    class Inner {                                                                        static class Nested {
+
+    }                                                                                    }
+}                                                                                }
+3. No outer object needed.                                                      3. outer object needed.
+4. Inner Class can access static and non-static members of the outer class.     Nested class can access only static members of the outer class.
+
+Every inner class is a nested class, but not every nested class is an inner class. 
+
+23. What is a static inner class? Illustrate with an example.   
+
+A static inner class is a nested class declared using static inside another class.
+
+class Outer {
+
+    static class Inner {
+
+        void Greetings {
+            System.out.println("Hello World!"); 
+        }
+    }
+}
+
+public M{
+    public static void main(String [] args){
+        Outer.Inner greet = new Outer.Inner();
+        greet.show();
+    }
+}
+
+24. Can a method be overloaded based on different return type but same argument type? 
+
+No, a method cannot be overloaded based on different return type but same argument type.
+
+Method overloading occurs when methods in the same class have same name, but different parameters.
+
+25. What is a singleton class? How do you define a singleton class?  
+
+A singleton class is a class that allows only one instance of the class to be created
+
+A singleton class can be defined using
+Declare the constructor as private
+Create a private static instance
+Provide a public static method to return that instance.
+
+26. Draw the Java heap structure. 
+
+https://d11qzsb0ksp6iz.cloudfront.net/assets/41dacdd2be_java-heap-structure.webp
+
+27. What is a meta-class? Cite suitable example. 
+ 
+Meta-Class is a whose objects represent classes.
